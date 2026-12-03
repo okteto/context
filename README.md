@@ -27,7 +27,7 @@ Copy [your Okteto API token](https://www.okteto.com/docs/cloud/personal-access-t
 
 The namespace to use. If not set, the action uses your default namespace.
 
-### `log_level`
+### `log-level`
 
 Log level used. Supported values are: `debug`, `info`, `warn`, `error`. (defaults to warn)
 
