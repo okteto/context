@@ -1,16 +1,17 @@
 #!/bin/sh
 set -e
 
-# action.yml passes the inputs as OKTETO_* variables, which the okteto CLI
-# also reads. Stray whitespace is dropped, as the unquoted positional
-# arguments did before.
+# The runner sets an INPUT_<NAME> variable for every input. log-level comes
+# as OKTETO_LOG_LEVEL (see action.yml), because INPUT_LOG-LEVEL isn't a
+# valid shell variable name. Stray whitespace is dropped, as the unquoted
+# positional arguments did before.
 trim() {
   printf '%s' "$1" | tr -d '[:space:]'
 }
 
-export OKTETO_TOKEN="$(trim "$OKTETO_TOKEN")"
-export OKTETO_URL="$(trim "$OKTETO_URL")"
-export OKTETO_NAMESPACE="$(trim "$OKTETO_NAMESPACE")"
+token=$(trim "$INPUT_TOKEN")
+url=$(trim "$INPUT_URL")
+namespace=$(trim "$INPUT_NAMESPACE")
 log_level=$(trim "$OKTETO_LOG_LEVEL")
 
 if [ -n "$OKTETO_CA_CERT" ]; then
@@ -23,7 +24,7 @@ if [ -n "$OKTETO_CA_CERT" ]; then
   fi
 fi
 
-if [ -z "$OKTETO_TOKEN" ]; then
+if [ -z "$token" ]; then
   echo "Okteto API token is required"
   exit 1
 fi
@@ -34,13 +35,16 @@ if [ "$RUNNER_DEBUG" = "1" ]; then
   log_level="debug"
 fi
 
-args="$OKTETO_URL"
-if [ -n "$OKTETO_NAMESPACE" ]; then
-  args="$args --namespace=$OKTETO_NAMESPACE"
+args="$url"
+if [ -n "$namespace" ]; then
+  args="$args --namespace=$namespace"
 fi
 if [ -n "$log_level" ]; then
   args="$args --log-level=$log_level"
 fi
+
+# The okteto CLI reads OKTETO_TOKEN, in both commands below.
+export OKTETO_TOKEN="$token"
 
 echo "running: okteto context use $args"
 okteto context use $args

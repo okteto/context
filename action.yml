@@ -17,9 +17,6 @@ runs:
   using: "docker"
   image: "Dockerfile"
   env:
-    OKTETO_TOKEN: ${{ inputs.token }}
-    OKTETO_URL: ${{ inputs.url }}
-    OKTETO_NAMESPACE: ${{ inputs.namespace }}
     OKTETO_LOG_LEVEL: ${{ inputs.log-level }}
 branding:
   color: 'green'
