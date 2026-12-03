@@ -1,10 +1,8 @@
 #!/bin/sh
 set -e
 
-# The runner sets an INPUT_<NAME> variable for every input. log-level comes
-# as OKTETO_LOG_LEVEL (see action.yml), because INPUT_LOG-LEVEL isn't a
-# valid shell variable name. Stray whitespace is dropped, as the unquoted
-# positional arguments did before.
+# The runner sets an INPUT_<NAME> variable for every input. Stray
+# whitespace is dropped, as the unquoted positional arguments did before.
 trim() {
   printf '%s' "$1" | tr -d '[:space:]'
 }
@@ -12,7 +10,7 @@ trim() {
 token=$(trim "$INPUT_TOKEN")
 url=$(trim "$INPUT_URL")
 namespace=$(trim "$INPUT_NAMESPACE")
-log_level=$(trim "$OKTETO_LOG_LEVEL")
+log_level=$(trim "$INPUT_LOG_LEVEL")
 
 if [ -n "$OKTETO_CA_CERT" ]; then
   echo "Custom certificate is provided"
