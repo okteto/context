@@ -11,7 +11,7 @@ With the Okteto Context action you can automate your workflow to configure your 
 
 ## Configure your Okteto API Token
 
-Copy [your Okteto API token](https://www.okteto.com/docs/cloud/personal-access-tokens/) and save it [as a secret](https://help.github.com/en/actions/configuring-and-managing-workflows/creating-and-storing-encrypted-secrets) with the name `OKTETO_TOKEN` in the GitHub repository.
+Copy [your Okteto API token](https://www.okteto.com/docs/user-settings/personal-access-tokens/) and save it [as a secret](https://help.github.com/en/actions/configuring-and-managing-workflows/creating-and-storing-encrypted-secrets) with the name `OKTETO_TOKEN` in the GitHub repository.
 
 ## Inputs
 
